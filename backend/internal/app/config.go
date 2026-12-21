@@ -9,6 +9,8 @@ import (
 // Config holds every setting. All of it comes from environment variables (see .env.example).
 type Config struct {
 	Port          string
+	MetricsUsername string
+	MetricsPassword string
 	DatabaseURL   string
 	AdminUsername string
 	AdminEmail    string
@@ -51,6 +53,8 @@ func envInt(k string, d int) int {
 func LoadConfig() Config {
 	return Config{
 		Port:          env("PORT", "8080"),
+		MetricsUsername: os.Getenv("METRICS_USERNAME"),
+		MetricsPassword: os.Getenv("METRICS_PASSWORD"),
 		DatabaseURL:   env("DATABASE_URL", "postgres://devpulse:devpulse@localhost:5432/devpulse"),
 		AdminUsername: strings.ToLower(strings.TrimSpace(env("ADMIN_USERNAME", "admin"))),
 		AdminEmail:    strings.ToLower(strings.TrimSpace(os.Getenv("ADMIN_EMAIL"))),
