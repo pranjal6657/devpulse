@@ -5,7 +5,8 @@ A self-hosted application monitoring platform that helps developers track applic
 
 ## Dashboard Preview
 
-![DevPulse Overview](docs/screenshots/overview.png)
+![DevPulse Overview](<img width="1867" height="978" alt="Screenshot 2026-12-20 190405" src="https://github.com/user-attachments/assets/75b5f783-4b74-4efd-9b5a-02ce0dc9af53" />
+)
 
 ## ✨ Features
 
