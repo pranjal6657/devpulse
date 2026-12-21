@@ -145,7 +145,7 @@ function logsPage(el){
   return{async update(){
     const p=new URLSearchParams({limit:N,offset:off});if($('#fa').value)p.set('app_id',$('#fa').value);if($('#fl').value)p.set('level',$('#fl').value);if($('#fq').value)p.set('q',$('#fq').value);
     const l=await api('/logs?'+p);
-    $('#rows').innerHTML=l.length?l.map(x=>`<tr><td class="m" style="white-space:nowrap">${stamp(x.created_at)}</td><td><span class="pill ${LVL[x.level]}">${x.level}</span></td><td>${esc(x.app_name||'system')}</td><td>${esc(x.message)}</td></tr>`).join(''):`<tr><td colspan="4" class="empty">No logs match. Send one with <code>curl -X POST ${location.origin}/api/ingest/logs -H "X-API-Key: YOUR_INGEST_KEY" -H "Content-Type: application/json" -d '{"level":"INFO","message":"hello"}'</code></td></tr>`;
+    $('#rows').innerHTML=l.length?l.map(x=>`<tr><td class="m" style="white-space:nowrap">${stamp(x.created_at)}</td><td><span class="pill ${LVL[x.level]}">${x.level}</span></td><td>${esc(x.app_name||'system')}</td><td>${esc(x.message)}</td></tr>`).join(''):`<tr><td colspan="4" class="empty">No logs found.</td></tr>`;
     $('#newer').disabled=off===0;$('#older').disabled=l.length<N;
   }}
 }
