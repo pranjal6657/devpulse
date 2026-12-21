@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Monitor uptime, catch incidents, search logs and understand what changed with DevPulse. One clear view of every service you run.">
+ <meta name="theme-color" content="#e8e9e6">
+ <title>DevPulse — One clear view of every service</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23151715'/%3E%3Cpath d='M3 17h7l3-8 5 15 3-7h8' fill='none' stroke='%232fb36d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="css/fonts.css">
+ <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+ <header class="topbar">
+  <nav class="nav wrap" aria-label="Main navigation">
+   <a class="brand" href="#" aria-label="DevPulse home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#151715"/><path d="M3 17h7l3-8 5 15 3-7h8" fill="none" stroke="#2fb36d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>DevPulse</span>
+   </a>
+   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button>
+   <div class="nav-links" id="nav-links">
+    <a href="#platform">Platform</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#self-host">Self-host</a>
+    <a class="nav-signin" href="login.html">Sign in <span aria-hidden="true">↗</span></a>
+   </div>
+  </nav>
+ </header>
+
+ <main>
+  <section class="hero wrap">
+   <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse-dot"></span> OBSERVABILITY, WITHOUT THE NOISE</div>
+    <h1>When things break,<br>see the <em>whole picture.</em></h1>
+    <p class="hero-lead">Uptime checks, alerts, incidents and logs for every service you run. Know what happened, when it happened, and what to look at next.</p>
+    <div class="hero-actions">
+     <a class="button button-dark" href="login.html">Open your workspace <span aria-hidden="true">↗</span></a>
+     <a class="text-link" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-note"><span class="mini-check" aria-hidden="true">✓</span> Self-hosted by design <i></i> Your data, your workspace</div>
+   </div>
+
+   <div class="preview-wrap" aria-label="Preview of the DevPulse monitoring dashboard">
+    <div class="preview-glow"></div>
+    <div class="dashboard">
+     <div class="dash-top">
+      <div class="dash-brand"><span class="dash-mark">⌁</span> devpulse <span class="dash-crumb">/ overview</span></div>
+      <div class="avatar" aria-label="Workspace">W</div>
+     </div>
+     <div class="dash-title"><div><span class="dash-overline">SAMPLE WORKSPACE</span><h2>Your services</h2></div><span class="live-state"><i></i> Monitoring</span></div>
+     <div class="metric-row">
+      <div class="metric"><span>Availability</span><strong>99.98<small>%</small></strong><div class="metric-foot"><b>↑ 0.04%</b> this month</div></div>
+      <div class="metric"><span>Active services</span><strong>08</strong><div class="metric-foot">Across your workspace</div></div>
+      <div class="metric"><span>Open incidents</span><strong class="metric-warn">01</strong><div class="metric-foot">Needs a closer look</div></div>
+     </div>
+     <div class="chart-card">
+      <div class="chart-heading"><div><strong>Response time</strong><span>API Gateway</span></div><span class="chart-period">Last 24 hours⌄</span></div>
+      <div class="chart">
+       <div class="chart-labels" aria-hidden="true"><span>400 ms</span><span>200 ms</span><span>0 ms</span></div>
+       <svg viewBox="0 0 540 122" preserveAspectRatio="none" role="img" aria-label="Response time chart with a brief spike and recovery">
+        <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#35bd78" stop-opacity=".2"/><stop offset="1" stop-color="#35bd78" stop-opacity="0"/></linearGradient></defs>
+        <path class="chart-area" d="M0 78 C28 75 37 81 57 74 S93 73 111 77 S145 73 163 75 S195 71 215 78 S245 76 266 73 S300 78 319 75 S340 72 354 76 L370 18 L382 83 L398 68 L419 74 S447 68 465 73 S497 70 516 73 L540 67 L540 122 L0 122Z"/>
+        <path class="chart-line" d="M0 78 C28 75 37 81 57 74 S93 73 111 77 S145 73 163 75 S195 71 215 78 S245 76 266 73 S300 78 319 75 S340 72 354 76 L370 18 L382 83 L398 68 L419 74 S447 68 465 73 S497 70 516 73 L540 67"/>
+       </svg>
+       <div class="chart-times" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>Now</span></div>
+      </div>
+     </div>
+     <div class="service-card">
+      <div class="service-heading"><strong>Applications</strong><a href="login.html">View all <span aria-hidden="true">→</span></a></div>
+      <div class="service-row"><span class="service-icon">↗</span><span class="service-name">API Gateway<small>api.acme.dev</small></span><span class="response">84 ms</span><span class="status status-up"><i></i>Operational</span></div>
+      <div class="service-row"><span class="service-icon">⌘</span><span class="service-name">Checkout service<small>checkout.acme.dev</small></span><span class="response">—</span><span class="status status-down"><i></i>Incident</span></div>
+     </div>
+     <div class="incident-toast"><span class="toast-icon">!</span><span><b>Incident detected</b><small>Checkout service · just now</small></span><span class="toast-arrow">↗</span></div>
+    </div>
+    <div class="float-label"><span class="float-check">✓</span><span><b>Recovery tracked</b><small>Timeline updated automatically</small></span></div>
+   </div>
+   <div class="hero-bottom"><span>ONE PLACE FOR THE SIGNALS THAT MATTER</span><div class="signal-list"><span>UPTIME</span><i></i><span>INCIDENTS</span><i></i><span>LOGS</span><i></i><span>METRICS</span></div></div>
+  </section>
+
+  <section class="intro section-wrap" id="platform">
+   <div class="section-kicker">A CALMER WAY TO OPERATE</div>
+   <div class="intro-grid"><h2>Less time finding the problem.<br><em>More time fixing it.</em></h2><p>DevPulse brings your service health and the story behind it together. Catch failures automatically, follow the incident timeline, and search the logs without jumping between tools.</p></div>
+   <div class="feature-grid">
+    <article class="feature feature-main">
+     <div class="feature-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-6 4.1 12 2.2-6H21"/></svg></div>
+     <span class="feature-index">01 / MONITOR</span><h3>Know when a service goes quiet.</h3>
+     <p>Schedule checks for each URL. Capture failures, timeouts, status codes and response times, then see healthy, degraded and down services at a glance.</p>
+     <div class="feature-visual uptime-visual"><span class="up-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Last 12 checks <b>All systems go</b></span></div>
+    </article>
+    <article class="feature">
+     <div class="feature-icon icon-red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19h18.4L12 3Zm0 6v4m0 3h.01"/></svg></div>
+     <span class="feature-index">02 / RESPOND</span><h3>One incident. A clear timeline.</h3>
+     <p>Alerts and incidents open when a check fails and resolve when it recovers. Keep the sequence and duration in one easy-to-follow place.</p>
+     <div class="timeline-visual"><span><i></i><b>Check failed</b><small>10:42:18</small></span><span><i></i><b>Incident opened</b><small>10:42:19</small></span><span><i></i><b>Service recovered</b><small>10:46:03</small></span></div>
+    </article>
+    <article class="feature">
+     <div class="feature-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 12h5M8 15h7"/></svg></div>
+     <span class="feature-index">03 / INVESTIGATE</span><h3>Find the signal in your logs.</h3>
+     <p>Ingest logs from your services and search by application, level or text. Filter down to the context that matters when something goes wrong.</p>
+     <div class="log-visual"><span><b class="log-error">ERROR</b><code>payment request timed out</code><small>10:42:18</small></span><span><b class="log-info">INFO</b><code>retry scheduled · attempt 2</code><small>10:42:20</small></span></div>
+    </article>
+    <article class="feature feature-dark">
+     <div class="feature-icon icon-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 11 .9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14Z"/></svg></div>
+     <span class="feature-index">04 / UNDERSTAND</span><h3>A useful next step, not another alert.</h3>
+     <p>Ask the built-in AI helper to review an incident and suggest likely causes. It’s a starting point for investigation, not a diagnosis.</p>
+     <div class="ai-visual"><span class="ai-spark">✳</span><span><b>Possible cause</b><small>Repeated upstream timeouts. Review the payment provider connection.</small></span><span class="ai-tag">SUGGESTION</span></div>
+    </article>
+   </div>
+  </section>
+
+  <section class="workflow section-wrap" id="how-it-works">
+   <div class="workflow-copy"><div class="section-kicker">FROM CHECK TO CLARITY</div><h2>It keeps watch.<br><em>You stay in control.</em></h2><p>Set up a service once. DevPulse keeps checking it, records what changes, and closes the loop when it’s healthy again.</p><a class="text-link" href="login.html">Get started <span aria-hidden="true">↗</span></a></div>
+   <div class="workflow-steps">
+    <article><span class="step-number">01</span><div><h3>Add an application</h3><p>Register a URL and choose how often it should be checked.</p></div><span class="step-mark">＋</span></article>
+    <article><span class="step-number">02</span><div><h3>Catch changes automatically</h3><p>Failures, slow responses and passing checks are recorded for you.</p></div><span class="step-mark">⌁</span></article>
+    <article><span class="step-number">03</span><div><h3>Investigate with context</h3><p>Bring together the incident timeline, searchable logs and metrics.</p></div><span class="step-mark">↗</span></article>
+    <article><span class="step-number">04</span><div><h3>Recover with confidence</h3><p>Watch the incident resolve as soon as your service is back.</p></div><span class="step-mark">✓</span></article>
+   </div>
+  </section>
+
+  <section class="self-host section-wrap" id="self-host">
+   <div class="self-host-copy"><div class="section-kicker">YOUR INFRASTRUCTURE, YOUR RULES</div><h2>Keep your monitoring<br>close to home.</h2><p>Run DevPulse on your own infrastructure with Docker Compose. Your workspace and monitoring data stay under your control.</p><a class="button button-light" href="login.html">Sign in to DevPulse <span aria-hidden="true">↗</span></a></div>
+   <div class="terminal" aria-label="Docker Compose start command"><div class="terminal-head"><span></span><span></span><span></span><b>TERMINAL</b></div><div class="terminal-content"><span class="terminal-comment"># Start your monitoring workspace</span><div><i>$</i> docker compose up --build</div><span class="terminal-ok"><i>✓</i> DevPulse is ready to monitor your services</span></div><div class="stack-tags"><span>GO</span><span>POSTGRESQL</span><span>PROMETHEUS</span><span>GRAFANA</span></div></div>
+  </section>
+ </main>
+ <footer class="footer wrap"><a class="brand footer-brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#151715"/><path d="M3 17h7l3-8 5 15 3-7h8" fill="none" stroke="#2fb36d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DevPulse</span></a><span>Clear signals for the services you run.</span><a href="login.html">Open your workspace <span aria-hidden="true">↗</span></a></footer>
+ <script src="js/landing.js"></script>
+</body>
+</html>

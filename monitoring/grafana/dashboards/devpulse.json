@@ -1,0 +1,6 @@
+{"title":"DevPulse","uid":"devpulse","schemaVersion":39,"refresh":"10s","time":{"from":"now-1h","to":"now"},"panels":[
+{"id":1,"type":"stat","title":"Applications up","datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"x":0,"y":0,"w":6,"h":5},"targets":[{"expr":"sum(devpulse_app_up)"}]},
+{"id":2,"type":"stat","title":"Active alerts","datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"x":6,"y":0,"w":6,"h":5},"targets":[{"expr":"devpulse_alerts_active"}]},
+{"id":3,"type":"timeseries","title":"API requests per second","datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"x":12,"y":0,"w":12,"h":5},"targets":[{"expr":"sum by (code) (rate(devpulse_http_requests_total[1m]))","legendFormat":"{{code}}"}]},
+{"id":4,"type":"timeseries","title":"Response time (ms)","datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"x":0,"y":5,"w":12,"h":9},"targets":[{"expr":"devpulse_app_latency_ms","legendFormat":"{{app}}"}]},
+{"id":5,"type":"timeseries","title":"Availability (1 = up)","datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"x":12,"y":5,"w":12,"h":9},"targets":[{"expr":"devpulse_app_up","legendFormat":"{{app}}"}]}]}
