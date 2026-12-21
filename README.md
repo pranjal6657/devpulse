@@ -1,3 +1,6 @@
+![Uploading Screenshot 2026-12-20 190428.png…]()
+<img width="1867" height="978" alt="Screenshot 2026-12-20 190405" src="https://github.com/user-attachments/assets/5761a056-702f-4663-966c-b2b2e7c459f4" />
+<img width="1818" height="992" alt="Screenshot 2026-12-21 075301" src="https://github.com/user-attachments/assets/20497ab0-9c06-49fe-83e6-831ba0f9927a" />
 # DevPulse ⚡
 ### Observability, without the noise.
 
