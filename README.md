@@ -1,621 +1,114 @@
-# DevPulse — Observability Without the Noise
+# DevPulse ⚡
+### Observability, without the noise.
 
-<p align="center">
-  <strong>See the whole picture when things break.</strong>
-</p>
+A self-hosted application monitoring platform that helps developers track application health, performance, logs, alerts, and incidents from one dashboard.
 
-<p align="center">
-  A self-hosted application observability and incident monitoring platform that brings uptime checks, metrics, alerts, incidents, logs, and AI-assisted troubleshooting into one workspace.
-</p>
-
-<p align="center">
-  <a href="https://github.com/pranjal6657/devpulse">
-    <img src="https://img.shields.io/badge/Project-DevPulse-16a36a?style=for-the-badge" alt="DevPulse">
-  </a>
-  <img src="https://img.shields.io/badge/Backend-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go">
-  <img src="https://img.shields.io/badge/Frontend-Vanilla%20JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Container-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
-</p>
-
-<p align="center">
-  <a href="https://github.com/pranjal6657/devpulse/actions/workflows/ci.yml">
-    <img src="https://github.com/pranjal6657/devpulse/actions/workflows/ci.yml/badge.svg" alt="CI">
-  </a>
-  <img src="https://img.shields.io/badge/Monitoring-Prometheus%20%7C%20Grafana-E6522C?logo=prometheus&logoColor=white" alt="Monitoring">
-  <img src="https://img.shields.io/badge/Deployment-Docker%20Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
-  <img src="https://img.shields.io/badge/AI-Assisted-16a36a" alt="AI Assisted">
-</p>
-
----
-
-## Overview
-
-**DevPulse** is a self-hosted observability platform designed to help developers and engineering teams understand the health and performance of their applications.
-
-Instead of switching between multiple tools to investigate an application failure, DevPulse provides a centralized workspace to monitor services, inspect logs, track incidents, and understand what happened.
-
-It continuously checks registered applications, records their health and response times, detects failures, generates alerts, and maintains incident timelines.
-
-When something goes wrong, its AI-assisted incident analysis helps engineers investigate possible causes and identify useful troubleshooting steps.
-
-**The goal:** Make application operations easier to understand, monitor, and troubleshoot.
-
-## Dashboard
-
-The DevPulse dashboard provides a centralized view of application health, availability, performance, and operational events.
-
-<!-- Add screenshots to docs/screenshots/ before enabling these images. -->
-
-### Overview
+## Dashboard Preview
 
 ![DevPulse Overview](docs/screenshots/overview.png)
 
-### Application Monitoring
+## ✨ Features
 
-![DevPulse Applications](docs/screenshots/applications.png)
+- **Application Monitoring** – Monitor application uptime and response times.
+- **Live Dashboard** – View application health and performance.
+- **Alerts** – Automatically detect application failures.
+- **Incident Management** – Track failures, recovery, and incident timelines.
+- **Log Explorer** – Collect and inspect application logs.
+- **Metrics & Monitoring** – Visualize metrics using Prometheus and Grafana.
+- **AI Incident Analysis** – Get troubleshooting suggestions for incidents.
+- **Authentication** – Secure access to your workspace.
 
-### Incident Management
+## 🛠️ Tech Stack
 
-![DevPulse Incidents](docs/screenshots/incidents.png)
-
-*Screenshots represent the DevPulse interface. Add the corresponding images to the repository to display them here.*
-
-## Key Features
-
-| Feature | Description |
+| Category | Technologies |
 |---|---|
-| Application Monitoring | Register applications and continuously monitor their availability. |
-| Health Checks | Detect application failures, slow responses, and recovery. |
-| Performance Monitoring | Track response times and application health history. |
-| Dashboard | View application status, uptime, alerts, incidents, and recent logs. |
-| Alert Management | Automatically generate and resolve alerts based on monitoring conditions. |
-| Incident Management | Track incidents with severity, status, and event timelines. |
-| Centralized Logging | Ingest, store, search, and inspect application logs. |
-| Prometheus Metrics | Collect application metrics for monitoring. |
-| Grafana Dashboards | Visualize collected metrics. |
-| AI Incident Analysis | Generate troubleshooting suggestions using built-in rules or an optional AI provider. |
-| Authentication | Secure account registration, login, sessions, and workspace isolation. |
-| Backup and Restore | PowerShell scripts for database backup and restoration. |
-| Containerization | Run the application stack using Docker Compose. |
+| Backend | Go, Chi |
+| Frontend | HTML, CSS, JavaScript |
+| Database | PostgreSQL |
+| Monitoring | Prometheus, Grafana |
+| Containers | Docker, Docker Compose |
+| CI/CD | GitHub Actions |
+| AI | Ollama, OpenAI-compatible APIs |
 
-## Architecture
+## 🏗️ Architecture
 
-DevPulse uses a modular Go backend, a lightweight frontend, PostgreSQL, and dedicated observability services.
+```text
+       Applications
+            |
+       Health Checks
+            |
+       Go Backend
+            |
+       PostgreSQL
+            |
+    -------------------
+    |        |        |
+  Alerts   Logs    Incidents
+    |
+ Prometheus
+    |
+  Grafana
 
-```mermaid
-flowchart TB
-    USER["User / Engineer"]
-    subgraph APP["DevPulse Platform"]
-        NGINX["Nginx"]
-        FRONT["HTML + CSS + JavaScript"]
-        API["Go REST API"]
-        AUTH["Authentication & Security"]
-        MON["Monitoring Worker"]
-        ALERT["Alert & Incident Engine"]
-        AI["AI Analysis"]
-    end
-
-    DB[("PostgreSQL")]
-    PROM["Prometheus"]
-    GRAF["Grafana"]
-    TARGET["Registered Applications"]
-
-    USER --> NGINX
-    NGINX --> FRONT
-    FRONT --> API
-    API --> AUTH
-    API --> DB
-    API --> MON
-    MON --> TARGET
-    MON --> DB
-    MON --> ALERT
-    ALERT --> DB
-    API --> AI
-    AI --> DB
-    API --> PROM
-    PROM --> GRAF
+ Frontend Dashboard
+       |
+    Go API
 ```
 
-### How it works
+## 🚀 Getting Started
 
-1. An engineer registers an application in DevPulse.
-2. The monitoring worker periodically sends health-check requests.
-3. Response codes, latency, and check results are evaluated.
-4. Monitoring results are stored in PostgreSQL.
-5. Unhealthy conditions generate alerts and incidents.
-6. Recovery is detected and corresponding alerts and incidents are updated.
-7. Prometheus collects backend metrics.
-8. Grafana visualizes monitoring data.
-9. Engineers inspect application logs and incident timelines.
-10. AI-assisted analysis suggests possible causes and troubleshooting steps.
-
-## Technology Stack
-
-### Backend
-- Go (Golang)
-- Chi HTTP router
-- PostgreSQL
-- pgx PostgreSQL driver
-- REST API
-- Structured application logic
-
-### Frontend
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Fetch API
-- Nginx
-
-### Database
-- PostgreSQL 16
-
-### Monitoring and Observability
-- Prometheus
-- Grafana
-- Application health checks
-- Metrics collection
-- Centralized application logs
-
-### DevOps and Automation
-- Git and GitHub
-- Docker
-- Docker Compose
-- GitHub Actions
-- Automated testing
-- Docker image builds
-- Environment-based configuration
-
-### AI Integration
-- Built-in rule-based analysis
-- Ollama support
-- OpenAI-compatible API support
-- Secret redaction and fallback handling
-
-## Application Health States
-
-DevPulse evaluates registered applications and classifies their health.
-
-| Status | Meaning |
-|---|---|
-| UP | Application is responding normally. |
-| DEGRADED | Application is responding but performance is below the configured threshold. |
-| DOWN | Application is unavailable or returning an unhealthy response. |
-
-The monitoring engine records health-check results and makes application status available through the dashboard.
-
-## Alert and Incident Lifecycle
-
-DevPulse connects monitoring events with operational incident tracking.
-
-```mermaid
-flowchart TD
-    A["Application Health Check"] --> B{"Healthy?"}
-    B -->|Yes| C["Update Application Status"]
-    B -->|No| D["Evaluate Failure Condition"]
-    D --> E["Generate Alert"]
-    E --> F["Create Incident"]
-    F --> G["Record Incident Timeline"]
-    G --> H["Investigate Logs and Metrics"]
-    H --> I["AI-Assisted Analysis"]
-    I --> J["Recovery Detected"]
-    J --> K["Resolve Alert and Incident"]
-```
-
-Incidents maintain a timeline of important events, including creation, failure detection, alert generation, recovery, and resolution.
-
-## AI-Assisted Incident Analysis
-
-DevPulse includes an optional AI-assisted analysis module to help engineers investigate application failures.
-
-It can:
-- Summarize incident information.
-- Inspect relevant error messages and short log excerpts.
-- Suggest likely causes.
-- Recommend troubleshooting steps.
-- Provide a built-in rule-based fallback when an external model is unavailable.
-
-### Supported providers
-
-| Provider | Configuration |
-|---|---|
-| Built-in rules | Default; no API key required. |
-| Ollama | Run a local model. |
-| OpenAI-compatible API | Connect a compatible model provider. |
-
-AI analysis is advisory, not a guaranteed diagnosis.
-
-DevPulse redacts passwords, tokens, and keys before sending supported incident context to an external AI provider.
-
-## Getting Started
-
-### Prerequisites
-
-Install the following:
-
-- [Git](https://git-scm.com/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- Docker Compose (included with Docker Desktop)
-
-You do not need to install Go or PostgreSQL separately to run the complete containerized stack.
-
-### 1. Clone the repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/pranjal6657/devpulse.git
 cd devpulse
 ```
 
-### 2. Configure environment variables
-
-**Windows PowerShell:**
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Open `.env` and configure the important values:
-
-```env
-DB_USER=devpulse
-DB_PASSWORD=replace-with-a-strong-password
-DB_NAME=devpulse
-
-GRAFANA_PASSWORD=replace-with-a-strong-password
-
-ADMIN_USERNAME=admin
-ADMIN_EMAIL=your-email@example.com
-ADMIN_PASSWORD=replace-with-a-strong-password
-
-SEED_DEMO=true
-ALLOW_PRIVATE_TARGETS=true
-COOKIE_SECURE=false
-
-AI_PROVIDER=rules
-```
-
-Use strong, unique passwords. Never commit `.env` to GitHub.
-
-### 3. Start DevPulse
-
-Make sure Docker Desktop is running.
+**2. Configure environment**
 
 ```bash
-docker compose up --build
+cp .env.example .env
 ```
 
-Docker Compose builds and starts the application services.
+Update the required environment variables.
 
-To run in the background:
+**3. Start DevPulse**
 
 ```bash
 docker compose up --build -d
 ```
 
-### 4. Access the platform
+**4. Open the application**
 
-| Service | URL |
-|---|---|
-| DevPulse Landing Page | http://localhost |
-| Login | http://localhost/login.html |
-| Prometheus | http://localhost:9090 |
-| Grafana | http://localhost:3000 |
+- Dashboard: http://localhost
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
 
-Prometheus and Grafana are bound to localhost by default in the supplied Compose configuration.
+## 🔄 CI/CD
 
-### 5. Sign in
+GitHub Actions automates:
+- Backend testing and builds.
+- Frontend validation.
+- Docker configuration validation.
+- Container image builds.
 
-Use the configured `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+## 📌 Roadmap
 
-If `ADMIN_PASSWORD` is left empty during initial setup, DevPulse generates a password and prints it in the backend logs.
+- [ ] Terraform and AWS infrastructure.
+- [ ] Automated cloud deployment.
+- [ ] Advanced monitoring and SRE features.
+- [ ] Improved incident intelligence.
+- [ ] Production deployment and security hardening.
 
-Retrieve it using:
+## 👨‍💻 Author
 
-```bash
-docker compose logs backend
-```
-
-Change the generated password in Settings.
-
-### 6. Explore the demo service
-
-A demo service is seeded on the first start when `SEED_DEMO=true`.
-
-It cycles through healthy, slow, and failing states. This allows you to observe monitoring changes, alerts, incident creation, recovery, and AI-assisted analysis without needing another application.
-
-## Sending Logs to DevPulse
-
-Applications can send logs through the ingestion API.
-
-First, configure `INGEST_KEY` in `.env`.
-
-Example:
-
-```bash
-curl -X POST http://localhost/api/ingest/logs \
-  -H "X-API-Key: YOUR_INGEST_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"level":"ERROR","message":"payment service database connection failed"}'
-```
-
-The ingestion endpoint accepts application log events and stores them in the configured admin workspace.
-
-## AI Configuration
-
-### Option 1: Built-in analysis
-
-No additional setup is required.
-
-```env
-AI_PROVIDER=rules
-```
-
-### Option 2: Local AI with Ollama
-
-Install and run [Ollama](https://ollama.com/), download a model, and configure:
-
-```env
-AI_PROVIDER=ollama
-AI_BASE_URL=http://host.docker.internal:11434
-AI_MODEL=llama3.2
-```
-
-### Option 3: OpenAI-compatible API
-
-Configure:
-
-```env
-AI_PROVIDER=openai
-AI_BASE_URL=YOUR_PROVIDER_BASE_URL
-AI_MODEL=YOUR_MODEL
-AI_API_KEY=YOUR_API_KEY
-```
-
-Keep API keys private and never commit them.
-
-If the configured AI provider is unavailable, DevPulse falls back to built-in rule-based analysis.
-
-## CI/CD Pipeline
-
-DevPulse uses GitHub Actions to automate code validation and Docker builds.
-
-The current CI workflow runs on pushes and pull requests.
-
-```mermaid
-flowchart TD
-    A["Push / Pull Request"] --> B["Checkout Repository"]
-    B --> C["Backend Checks"]
-    B --> D["Frontend Validation"]
-    C --> E["Go Formatting"]
-    E --> F["Go Vet"]
-    F --> G["Go Tests"]
-    G --> H["Backend Build"]
-    D --> I["JavaScript Syntax Checks"]
-    H --> J["Docker Job"]
-    I --> J
-    J --> K["Validate Compose Configuration"]
-    K --> L["Build Docker Images"]
-```
-
-### Current pipeline checks
-
-**Backend**
-- Go dependency validation.
-- Go formatting verification.
-- Static analysis using `go vet`.
-- Automated tests.
-- Backend compilation.
-
-**Frontend**
-- JavaScript syntax validation.
-
-**Docker**
-- Docker Compose configuration validation.
-- Docker image builds.
-
-Workflow file:
-
-```text
-.github/workflows/ci.yml
-```
-
-[View GitHub Actions](https://github.com/pranjal6657/devpulse/actions)
-
-## Project Structure
-
-```text
-devpulse/
-│
-├── backend/
-│   ├── cmd/
-│   ├── internal/
-│   │   ├── app/
-│   │   ├── ai/
-│   │   ├── security/
-│   │   └── migrate/
-│   ├── migrations/
-│   ├── Dockerfile
-│   └── go.mod
-│
-├── frontend/
-│   ├── index.html
-│   ├── login.html
-│   ├── js/
-│   ├── css/
-│   └── Dockerfile
-│
-├── monitoring/
-│   ├── prometheus.yml
-│   └── grafana/
-│       ├── dashboards/
-│       ├── dashboards.yml
-│       └── provisioning.yml
-│
-├── scripts/
-│   ├── backup.ps1
-│   └── restore.ps1
-│
-├── docs/
-│   ├── architecture/
-│   └── security/
-│
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
-└── README.md
-```
-
-## API Overview
-
-DevPulse exposes REST endpoints for authentication, application management, monitoring, logs, alerts, incidents, and settings.
-
-| Endpoint | Purpose |
-|---|---|
-| `/api/auth/register` | Register an account |
-| `/api/auth/login` | Authenticate a user |
-| `/api/auth/logout` | End a session |
-| `/api/auth/me` | Retrieve the current user |
-| `/api/auth/password` | Change account password |
-| `/api/auth/forgot-password` | Request password recovery |
-| `/api/auth/reset-password` | Reset account password |
-| `/api/summary` | Dashboard summary |
-| `/api/apps` | Manage applications |
-| `/api/apps/{id}` | Retrieve or update an application |
-| `/api/apps/{id}/check` | Trigger an application check |
-| `/api/alerts` | Retrieve alerts |
-| `/api/incidents` | Retrieve incidents |
-| `/api/incidents/{id}/analyze` | Analyze an incident |
-| `/api/logs` | Retrieve application logs |
-| `/api/settings` | Manage settings |
-| `/api/ingest/logs` | Ingest application logs |
-
-Authentication uses session cookies. The log ingestion endpoint uses an API key.
-
-For additional implementation details, inspect the backend source code.
-
-## Security Considerations
-
-Security is an important part of DevPulse.
-
-Current security-related features include:
-- Password hashing.
-- Session-based authentication.
-- Workspace isolation.
-- Request validation.
-- Rate limiting.
-- SSRF protection for application monitoring.
-- Secret redaction for AI analysis.
-- API-key authentication for log ingestion.
-- Environment-based secrets and configuration.
-- Internal-only database access in Docker Compose.
-
-### Production checklist
-
-Before deploying outside a local development environment:
-
-- Use strong database, administrator, and Grafana passwords.
-- Set a real `ADMIN_EMAIL`.
-- Set `SEED_DEMO=false`.
-- Set `ALLOW_PRIVATE_TARGETS=false`.
-- Enable `COOKIE_SECURE=true` after HTTPS is configured.
-- Configure `PUBLIC_URL` with the production HTTPS address.
-- Keep `.env` out of source control.
-- Expose only the required public web ports.
-- Keep PostgreSQL private.
-- Access Grafana and Prometheus through an SSH tunnel or another protected access method.
-- Configure backups and test restoration.
-
-Password recovery requires SMTP configuration with STARTTLS.
-
-## Backup and Restore
-
-DevPulse includes PowerShell scripts for database backup and restoration.
-
-Backup:
-
-```powershell
-.\scripts\backup.ps1
-```
-
-Restore:
-
-```powershell
-.\scripts\restore.ps1 FILE
-```
-
-Store backups securely and test the restore procedure before relying on it in production.
-
-## Running Tests
-
-Run backend tests locally:
-
-```bash
-cd backend
-go test ./...
-```
-
-The test suite covers important backend functionality, including password hashing, AI helper behavior, secret redaction, status rules, validation, SSRF protection, and rate limiting.
-
-The GitHub Actions workflow also validates formatting, runs static analysis, tests, builds the backend, and builds the Docker services.
-
-## Roadmap
-
-The following are potential future improvements, not claims that they are already implemented.
-
-- [ ] Terraform-based AWS infrastructure provisioning.
-- [ ] Production deployment automation.
-- [ ] Container image publishing to GitHub Container Registry.
-- [ ] HTTPS and production reverse-proxy hardening.
-- [ ] More advanced service-level indicators and objectives.
-- [ ] Expanded Grafana dashboards.
-- [ ] Dedicated log storage using Loki.
-- [ ] More comprehensive integration and end-to-end tests.
-- [ ] Advanced incident correlation and AI-assisted root-cause investigation.
-- [ ] Deployment rollback automation.
-
-## Why DevPulse?
-
-Modern applications are distributed across services, databases, containers, and cloud infrastructure. When something fails, engineers need to understand not only that it failed, but also when it failed, how it affected users, and what happened before recovery.
-
-DevPulse brings these signals together in one self-hosted platform.
-
-It is also an engineering project focused on practical experience with:
-
-- Backend development using Go.
-- REST API design.
-- PostgreSQL and database migrations.
-- Docker and container orchestration.
-- CI/CD automation.
-- Application observability.
-- Metrics and monitoring.
-- Incident management.
-- Security engineering.
-- AI-assisted troubleshooting.
-
-## Contributing
-
-Contributions, suggestions, and bug reports are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Run the relevant tests.
-5. Submit a pull request with a clear description.
-
-## Author
-
-**DevPulse** — built as a hands-on observability and DevOps engineering project.
+**Pranjal**
 
 GitHub: [@pranjal6657](https://github.com/pranjal6657)
 
-Repository: [github.com/pranjal6657/devpulse](https://github.com/pranjal6657/devpulse)
+**Repository:** [DevPulse](https://github.com/pranjal6657/devpulse)
 
 ---
 
 <p align="center">
-  <strong>DevPulse — Observability, without the noise.</strong>
+  <strong>DevPulse — Know what happened. Understand why. Act faster.</strong>
 </p>
