@@ -1,6 +1,3 @@
-![Uploading Screenshot 2026-12-20 190428.png…]()
-<img width="1867" height="978" alt="Screenshot 2026-12-20 190405" src="https://github.com/user-attachments/assets/5761a056-702f-4663-966c-b2b2e7c459f4" />
-<img width="1818" height="992" alt="Screenshot 2026-12-21 075301" src="https://github.com/user-attachments/assets/20497ab0-9c06-49fe-83e6-831ba0f9927a" />
 # DevPulse ⚡
 ### Observability, without the noise.
 
@@ -8,7 +5,9 @@ A self-hosted application monitoring platform that helps developers track applic
 
 ## Dashboard Preview
 
-![DevPulse Overview](<img width="1867" height="978" alt="Screenshot 2026-12-20 190405" src="https://github.com/user-attachments/assets/75b5f783-4b74-4efd-9b5a-02ce0dc9af53" />
+![DevPulse Overview](<img width="1867" height="978" alt="Screenshot 2026-12-20 190405" src="https://github.com/user-attachments/assets/a8c6eb15-c5bf-405b-b6e7-a4b4a41302b5" /><img width="1818" height="992" alt="Screenshot 2026-12-21 075301" src="https://github.com/user-attachments/assets/c634b425-1571-4f96-8ee2-f9fb681731a9" />
+<img width="1878" height="980" alt="Screenshot 2026-12-20 190845" src="https://github.com/user-attachments/assets/98e53c05-c2d6-4f9e-a4bf-99f07f899b7d" />
+<img width="1875" height="969" alt="Screenshot 2026-12-20 190428" src="https://github.com/user-attachments/assets/1d82ac0c-af9b-4e48-83c0-de86d50b4523" />
 )
 
 ## ✨ Features
