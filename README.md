@@ -5,10 +5,11 @@ A self-hosted application monitoring platform that helps developers track applic
 
 ## Dashboard Preview
 
-![DevPulse Overview](<img width="1867" height="978" alt="Screenshot 2026-12-20 190405" src="https://github.com/user-attachments/assets/a8c6eb15-c5bf-405b-b6e7-a4b4a41302b5" /><img width="1818" height="992" alt="Screenshot 2026-12-21 075301" src="https://github.com/user-attachments/assets/c634b425-1571-4f96-8ee2-f9fb681731a9" />
-<img width="1878" height="980" alt="Screenshot 2026-12-20 190845" src="https://github.com/user-attachments/assets/98e53c05-c2d6-4f9e-a4bf-99f07f899b7d" />
-<img width="1875" height="969" alt="Screenshot 2026-12-20 190428" src="https://github.com/user-attachments/assets/1d82ac0c-af9b-4e48-83c0-de86d50b4523" />
-)
+<img width="1818" height="992" alt="Screenshot 2026-12-21 075301" src="https://github.com/user-attachments/assets/f0afecbd-e246-4cc7-bf42-e6b41bfdaaf1" />
+<img width="1875" height="969" alt="Screenshot 2026-12-20 190428" src="https://github.com/user-attachments/assets/3d847068-a1d6-4b2e-b2a3-eba5db68840c" />
+<img width="1878" height="980" alt="Screenshot 2026-12-20 190845" src="https://github.com/user-attachments/assets/ade0e7a2-9c38-4d5d-89b9-8535850ddc25" />
+
+
 
 ## ✨ Features
 
