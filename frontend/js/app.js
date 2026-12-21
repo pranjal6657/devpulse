@@ -74,7 +74,7 @@ function appsPage(el){
 function appForm(a){
   const m=$('#modal'),v=k=>esc(a?.[k]??'');
   m.innerHTML=`<div class="overlay"><form class="dlg" id="f"><h2>${a?'Edit application':'Add application'}</h2>
-  <label>Name<input name="name" required maxlength="80" value="${v('name')}" placeholder="Payment API"></label>
+  <label>Name<input name="name" required maxlength="80" value="${v('name')}" placeholder="My Application"></label>
   <label>URL to check<input name="url" type="url" required value="${v('url')}" placeholder="https://api.example.com/health"></label>
   <label>Description<input name="description" maxlength="300" value="${v('description')}" placeholder="What does it do?"></label>
   <label>Check every (seconds)<input name="interval_sec" type="number" min="5" max="3600" value="${a?.interval_sec||30}"></label>
